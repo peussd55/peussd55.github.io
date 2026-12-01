@@ -248,7 +248,7 @@ featured: true
 <div class="lay__p">
 <p class="lay__cond">이어 붙인 방식 · 끼어들기 끔 · 같은 대본 한 통화 · 도구가 실제로 돎</p>
 <div class="lay__row"><div class="lay__k">발화 종료 판정</div><div class="lay__v"><p>엔진은 개월 수를 맞게 받았고, 한 번 더 한 말은 사람 이름처럼 들리는 텍스트로 확정했어요.</p><span class="lay__src">그날의 로그 정리</span></div></div>
-<div class="lay__row lay__row--hit"><div class="lay__k">턴 접수<em>고객의 말이 버려진 지점</em></div><div class="lay__v"><p>봇이 말하는 동안 온 인식 결과 38건 가운데 24건이 접수되기 전에 버려졌어요. 맞게 인식된 말도 있었어요.</p><span class="lay__src">코드 · 그날의 로그 정리</span></div></div>
+<div class="lay__row lay__row--hit"><div class="lay__k">턴 접수<em>고객의 말이 버려진 지점</em></div><div class="lay__v"><p>인식 결과 38건 가운데 24건이 봇이 말하는 동안 와서 접수되기 전에 버려졌어요. 맞게 인식된 말도 있었어요.</p><span class="lay__src">코드 · 그날의 로그 정리</span></div></div>
 <div class="lay__row"><div class="lay__k">답 만들기</div><div class="lay__v"><p>모델은 최종 확인 멘트를 만들었어요.</p><span class="lay__src">그날의 로그 정리</span></div></div>
 <div class="lay__row"><div class="lay__k">합성과 재생 큐</div><div class="lay__v"><p>최종 확인 멘트가 재생 직전에 지난 턴의 답으로 버려졌어요.</p><span class="lay__src">그날의 로그 정리 · 코드</span></div></div>
 <div class="lay__row"><div class="lay__k">끼어들기 판정</div><div class="lay__v"><p>봇이 재생 중이 아니어서, 꺼 두었어도 한 번 더 한 말은 접수됐어요.</p><span class="lay__src">코드 · 그날의 로그 정리</span></div></div>
