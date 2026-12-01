@@ -51,7 +51,7 @@
   }
   function say(v, id) {
     const tag = tagOf(id);
-    return v.label + (v.small ? `, ${v.small}` : '') + (tag ? `, ${tag}` : '') + (v.no ? `. 이 글의 ${v.no}번 자리` : v.count ? `. 다룬 글 ${v.count}편` : '');
+    return v.label + (v.small ? `, ${v.small}` : '') + (tag ? `, ${tag}` : '') + (v.no ? `. 이 글의 ${v.no}번 부분` : v.count ? `. 다룬 글 ${v.count}편` : '');
   }
   function fill(target, v) {
     target.textContent = '';
@@ -273,12 +273,12 @@
 
   // ── 옆 칸 ──
   const panel = el('aside', 'atl-panel');
-  panel.setAttribute('aria-label', '글과 다룬 자리');
+  panel.setAttribute('aria-label', '글과 다룬 부분');
   const list = el('div', 'atl-posts');
   const detail = el('div', 'atl-detail');
   detail.setAttribute('aria-live', 'polite');
   const postBtn = {};
-  panel.append(el('h2', '', `자리를 표시해 둔 글 ${D.posts.length}편`), list, detail);
+  panel.append(el('h2', '', `다룬 부분을 표시해 둔 글 ${D.posts.length}편`), list, detail);
   D.posts.forEach((p) => {
     const b = el('button', '', p.short);
     b.type = 'button';
@@ -314,7 +314,7 @@
     } else if (state.node) {
       const n = nodes[state.node];
       const hit = D.posts.filter((q) => covers(q, state.node));
-      detail.append(el('h3', '', n.label), el('p', 'atl-sub', `이 자리를 다룬 글 ${hit.length}편`));
+      detail.append(el('h3', '', n.label), el('p', 'atl-sub', `이 부분을 다룬 글 ${hit.length}편`));
       const ul = el('ul', 'atl-by');
       hit.forEach((q) => {
         const li = el('li');
@@ -430,10 +430,10 @@
     renderPanel();
     const p = state.post && postOf[state.post];
     cap.textContent = p
-      ? `${CAP} ${is3d ? '파란 상자가' : '파란 테두리가'} 이 글이 다룬 자리예요.`
+      ? `${CAP} ${is3d ? '파란 상자가' : '파란 테두리가'} 이 글이 다룬 부분이에요.`
       : state.node
-        ? `${CAP} 고른 자리를 다룬 글을 목록에서 볼 수 있어요.`
-        : `${CAP} ${is3d ? '숫자가 그 자리를 다룬 글의 수이고, 글이 많은 자리일수록 상자가 높고 짙어요.' : '숫자는 그 자리를 다룬 글의 수예요.'}`;
+        ? `${CAP} 고른 부분을 다룬 글을 목록에서 볼 수 있어요.`
+        : `${CAP} ${is3d ? '숫자가 그 부분을 다룬 글의 수이고, 글이 많은 부분일수록 상자가 높고 짙어요.' : '숫자는 그 부분을 다룬 글의 수예요.'}`;
   }
   function setView() {
     const next = state.pref === '3d' && stage && wideMq.matches ? '3d' : 'flat';

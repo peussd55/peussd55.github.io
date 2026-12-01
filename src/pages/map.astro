@@ -14,13 +14,13 @@ const bounds = buildBounds(posts, atlas);
 const json = JSON.stringify({ ...atlas, bounds }).replace(/</g, '\\u003c');
 ---
 
-<Base title="전체 구성도" description="한 번의 대화가 지나는 길을 단순하게 그린 구성도와 글마다 다룬 자리">
+<Base title="전체 구성도" description="한 번의 대화가 지나는 길을 단순하게 그린 구성도와 글마다 다룬 부분">
   <div class="atl-page wide">
     <header class="atl-head">
       <h1>전체 구성도</h1>
       <p class="atl-lead">
         한 번의 대화가 지나는 길을 위에서 아래로 단순하게 그린 구성도예요.<span data-atlas-js hidden>
-          {' '}글을 고르면 그 글이 다룬 자리가 켜지고, 상자를 고르면 그 자리를 다룬 글이 나와요.</span>
+          {' '}글을 고르면 그 글이 다룬 부분이 켜지고, 상자를 고르면 그 부분을 다룬 글이 나와요.</span>
       </p>
     </header>
 
@@ -51,7 +51,7 @@ const json = JSON.stringify({ ...atlas, bounds }).replace(/</g, '\\u003c');
         </div>
         <p class="atl-cap" data-cap>{CAP_PATH}</p>
         <div class="atl-notes">
-          <p>꼬리표는 그 자리를 누가 맡는지, 상자 사이의 이름표는 무엇으로 붙는지예요. 글에 적힌 자리에만 붙였어요.</p>
+          <p>꼬리표는 그 부분을 누가 맡는지, 상자 사이의 이름표는 무엇으로 붙는지예요. 글에 적힌 곳에만 붙였어요.</p>
           {bounds.notes.map((note) => (
             <ul>
               {note.lines.map((line) => (

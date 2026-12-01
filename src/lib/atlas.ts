@@ -4,7 +4,7 @@
 
 // 위치 그림마다 캡션 맨 앞에 똑같이 두는 두 문장. 이 뒤에 붙은 문장(잰 조건)만 구성도에 따로 싣는다.
 export const CAP_PATH = '위에서 아래로 한 번의 대화가 지나는 길을 단순하게 그린 것이에요.';
-const CAP_BLUE = '파란 테두리가 이 글이 다룬 자리예요.';
+const CAP_BLUE = '파란 테두리가 이 글이 다룬 부분이에요.';
 const ROW_SIZES = '2,3,2,2,2';
 
 type Entry = { id: string; body?: string; data: { title: string; category: string } };
