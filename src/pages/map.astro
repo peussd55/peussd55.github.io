@@ -50,17 +50,19 @@ const json = JSON.stringify({ ...atlas, bounds }).replace(/</g, '\\u003c');
           </div>
         </div>
         <p class="atl-cap" data-cap>{CAP_PATH}</p>
-        <div class="atl-notes">
-          <p>꼬리표는 그 부분을 누가 맡는지, 상자 사이의 이름표는 무엇으로 붙는지예요. 글에 적힌 곳에만 붙였어요.</p>
-          {bounds.notes.map((note) => (
-            <ul>
-              {note.lines.map((line) => (
-                <li><b class="atl-tag">{line.tag}</b><span>“{line.quote}”</span></li>
-              ))}
-              <li class="atl-notes__src"><a class="link" href={`/posts/${note.slug}/`}>{note.short}</a>에 적은 문장이에요.</li>
-            </ul>
-          ))}
-        </div>
+        {bounds.notes.length > 0 && (
+          <div class="atl-notes">
+            <p>꼬리표는 그 부분을 누가 맡는지, 상자 사이의 이름표는 무엇으로 붙는지예요. 글에 적힌 곳에만 붙였어요.</p>
+            {bounds.notes.map((note) => (
+              <ul>
+                {note.lines.map((line) => (
+                  <li><b class="atl-tag">{line.tag}</b><span>“{line.quote}”</span></li>
+                ))}
+                <li class="atl-notes__src"><a class="link" href={`/posts/${note.slug}/`}>{note.short}</a>에 적은 문장이에요.</li>
+              </ul>
+            ))}
+          </div>
+        )}
       </div>
 
       <div class="atl-static">

@@ -8,42 +8,14 @@ type Entry = { id: string; body?: string; data: { title: string } };
 type Source = { words: string[]; from: string; quote: string };
 
 // 상자에 붙는 꼬리표. 자리는 줄 번호와 상자 번호로 가리키고, 엉뚱한 상자에 붙지 않게 공통 구성도의 이름도 같이 적는다.
-const NODE_TAGS: ({ row: number; node: number; label: string; tag: string } & Source)[] = [
-  {
-    row: 0,
-    node: 1,
-    label: '음성인식',
-    tag: '다른 팀',
-    words: ['다른 팀'],
-    from: 'outside-the-engine',
-    quote: '엔진과 그 서버는 다른 팀이 맡아요.',
-  },
-];
+// 지금은 비어 있다 — 꼬리표 셋이 기대던 글을 내리면서 같이 뺐다. 다시 붙이려면 올라가 있는 글의 문장부터 있어야 한다.
+const NODE_TAGS: ({ row: number; node: number; label: string; tag: string } & Source)[] = [];
 
 // 줄 이름 옆에 붙는 꼬리표.
-const ROW_TAGS: ({ row: number; k: string; tag: string } & Source)[] = [
-  {
-    row: 1,
-    k: '봇 서버',
-    tag: '우리 쪽 코드',
-    words: ['우리 쪽 코드'],
-    from: 'outside-the-engine',
-    quote: '턴 처리부터 대화 기록까지는 우리 콜 엔진이에요.',
-  },
-];
+const ROW_TAGS: ({ row: number; k: string; tag: string } & Source)[] = [];
 
 // 한 줄의 이웃한 두 상자 사이에 놓는 이름표(무엇으로 붙는지).
-const LINKS: ({ row: number; left: number; labels: [string, string]; label: string } & Source)[] = [
-  {
-    row: 0,
-    left: 0,
-    labels: ['전화 교환기', '음성인식'],
-    label: '커넥터 · gRPC 스트림',
-    words: ['커넥터', 'gRPC 스트림'],
-    from: 'outside-the-engine',
-    quote: '통화마다 엔진 서버로 스트림을 따로 열어요.',
-  },
-];
+const LINKS: ({ row: number; left: number; labels: [string, string]; label: string } & Source)[] = [];
 
 export type AtlasBounds = {
   nodes: Record<string, { tag: string }>;
