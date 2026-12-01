@@ -1863,3 +1863,49 @@ html { scroll-behavior: smooth; }
   .lay .lay__cond { padding-left: 13px; }
 }
 @media print { .lay__p { display: block !important; } }
+
+/* ── 구조 그림(.duo) · 말풍선 그림(.say) · 견줌 칸(.cmp) · 누적 막대(.stk) — 설명 글의 그림 · 스크립트 없음 · 2026-12-01 ── */
+.duo { display: grid; gap: 20px; font-size: var(--fs-sm); line-height: 1.45; }
+.fig .duo__name { margin: 0 0 8px; font-size: var(--fs-sm); font-weight: 700; color: var(--fg); }
+.duo__flow { display: flex; align-items: stretch; gap: 24px; }
+.duo__box { position: relative; flex: 1 1 0; min-width: 0; padding: 10px 12px; border: 1px solid var(--line-strong); background: var(--bg); }
+.duo__box + .duo__box::before { content: '→'; position: absolute; left: -19px; top: 50%; transform: translateY(-50%); color: var(--fg-3); }
+.duo__flow--both .duo__box + .duo__box::before { content: '⇄'; }
+.duo__box b { display: block; font-weight: 700; color: var(--fg); }
+.duo__box span { display: block; margin-top: 2px; font-size: var(--fs-xs); color: var(--fg-3); }
+.duo__box em { display: block; margin-top: 6px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); }
+.duo__box--out { border-style: dashed; }
+@media (max-width: 640px) {
+  .duo__flow { flex-direction: column; gap: 22px; }
+  .duo__box + .duo__box::before { content: '↓'; left: 50%; top: -21px; transform: translateX(-50%); }
+  .duo__flow--both .duo__box + .duo__box::before { content: '⇅'; }
+}
+.say { display: grid; gap: 8px; padding: 14px 0 2px 12px; }
+.say > div { max-width: 86%; padding: 8px 12px; border: 1px solid var(--line-strong); background: var(--bg); font-size: var(--fs-sm); line-height: 1.5; color: var(--fg); }
+.say > div > b { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--fg-3); }
+.say > .say__c { justify-self: start; }
+.say > .say__b { justify-self: end; border-color: var(--fg); }
+.say > .say__x { justify-self: end; border-style: dashed; color: var(--fg-3); }
+.say > .say__x > b { color: var(--accent); }
+.say > .say__x > span { text-decoration: line-through; }
+.say > .say__n { justify-self: stretch; max-width: none; padding: 0; border: 0; background: none; font-size: var(--fs-xs); color: var(--fg-3); }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 14px 12px; }
+.cmp > div { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); background: var(--bg); }
+.fig .cmp p { margin: 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--fg-2); }
+.fig .cmp p + p { margin-top: 4px; }
+.fig .cmp .cmp__h { margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--fg-3); }
+.fig .cmp .cmp__d { color: var(--accent); font-weight: 600; }
+.fig .cmp > .cmp__v { grid-column: 1 / -1; padding: 0; border: 0; background: none; font-size: var(--fs-xs); color: var(--fg-3); }
+@media (max-width: 640px) {
+  .say { padding-left: 10px; }
+  .say > div { max-width: 92%; }
+  .cmp { grid-template-columns: minmax(0, 1fr); margin-left: 10px; }
+}
+.stk { display: grid; gap: 14px; }
+.stk__row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; }
+.stk__name { font-size: var(--fs-sm); font-weight: 700; }
+.stk__bar { display: flex; gap: 2px; height: 28px; }
+.stk__seg { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; background: var(--line); font-size: 12px; line-height: 1; color: var(--fg); white-space: nowrap; }
+.stk__seg--mid { background: var(--accent); color: #fff; font-weight: 700; }
+.stk__seg--long { background: var(--line-strong); }
+.fig .stk__key { margin: 4px 0 0 52px; font-size: var(--fs-xs); line-height: 1.5; color: var(--fg-3); }
