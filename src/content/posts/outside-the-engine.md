@@ -14,10 +14,10 @@ featured: true
 
 <figure class="fig">
 <div class="fig__canvas">
-<div class="loc" role="img" aria-label="전체 구성도. 위에서부터 들어오는 쪽(전화 교환기 · 음성인식), 봇 서버(인스트럭션 · 도구 정의 · 코드가 쥔 흐름), 모델(클라우드 모델 · 사내 GPU 모델 서버), 도구와 데이터(검색 · 문자와 주문), 나가는 쪽(음성합성 · 웹챗 화면), 옆에 테스트와 평가. 이 글이 다룬 자리는 음성인식(외부 엔진과 엔진 서버), 테스트와 평가(구간 측정 스크립트), 코드가 쥔 흐름(세대 카운터), 음성합성(TTS 큐) 넷이에요.">
+<div class="loc" role="img" aria-label="전체 구성도. 위에서부터 들어오는 쪽(전화 교환기 · 음성인식), 봇 서버(인스트럭션 · 도구 정의 · 코드가 쥔 흐름), 모델(클라우드 모델 · 사내 GPU 모델 서버), 도구와 데이터(검색 · 문자와 주문), 나가는 쪽(음성합성 · 웹챗 화면), 옆에 테스트와 평가. 이 글이 다룬 자리는 음성인식(외부 엔진과 엔진 서버), 테스트와 평가(구간 측정 스크립트), 코드가 쥔 흐름(턴 번호), 음성합성(TTS 큐) 넷이에요.">
 <div class="loc__main">
 <div class="loc__row"><span class="loc__k">들어오는 쪽</span><div class="loc__set"><span class="loc__n">전화 교환기</span><span class="loc__n loc__n--on"><b class="loc__no">1</b>음성인식<small>외부 엔진 · 엔진 서버</small></span></div></div>
-<div class="loc__row"><span class="loc__k">봇 서버</span><div class="loc__set"><span class="loc__n">인스트럭션</span><span class="loc__n">도구 정의</span><span class="loc__n loc__n--on"><b class="loc__no">3</b>코드가 쥔 흐름<small>세대 카운터</small></span></div></div>
+<div class="loc__row"><span class="loc__k">봇 서버</span><div class="loc__set"><span class="loc__n">인스트럭션</span><span class="loc__n">도구 정의</span><span class="loc__n loc__n--on"><b class="loc__no">3</b>코드가 쥔 흐름<small>턴 번호</small></span></div></div>
 <div class="loc__row"><span class="loc__k">모델</span><div class="loc__set"><span class="loc__n">클라우드 모델<small>실시간 음성 · 상용 LLM</small></span><span class="loc__n">사내 GPU 모델 서버<small>오픈 모델 · vLLM</small></span></div></div>
 <div class="loc__row"><span class="loc__k">도구와 데이터</span><div class="loc__set"><span class="loc__n">검색<small>FAQ · 주소</small></span><span class="loc__n">문자 · 주문<small>통화 종료</small></span></div></div>
 <div class="loc__row"><span class="loc__k">나가는 쪽</span><div class="loc__set"><span class="loc__n loc__n--on"><b class="loc__no">4</b>음성합성<small>TTS 큐</small></span><span class="loc__n">웹챗 화면</span></div></div>
@@ -27,7 +27,7 @@ featured: true
 <ol class="loc__did">
 <li><b class="loc__no">1</b><span><b>음성인식</b> — 다른 팀이 맡은 외부 STT 엔진과 그 서버예요. 2026년에 음성인식 쪽에서 세 번 일이 났고, 엔진 안은 열어 볼 수 없었어요.</span></li>
 <li><b class="loc__no">2</b><span><b>테스트와 평가</b> — 8월에는 엔진이 결과에 실어 보낸 발화 종료 시각으로, 엔진이 매긴 말끝부터 결과가 커넥터에 닿기까지를 스크립트로 셌어요.</span></li>
-<li><b class="loc__no">3</b><span><b>코드가 쥔 흐름</b> — 콜 엔진은 봇이 말하는 중이 아닐 때 온 STT의 최종 결과를 새 고객 턴으로 받아요. 9월 말에는 "예"마다 세대 카운터가 올랐어요.</span></li>
+<li><b class="loc__no">3</b><span><b>코드가 쥔 흐름</b> — 콜 엔진은 봇이 말하는 중이 아닐 때 온 STT의 최종 결과를 새 고객 턴으로 받아요. 9월 말에는 "예"마다 턴 번호가 올랐어요.</span></li>
 <li><b class="loc__no">4</b><span><b>음성합성</b> — 봇이 만들던 답은 TTS 큐에서 합성되기 전에 낡은 답으로 버려졌고, 전화를 건 쪽에는 대기음만 들렸어요.</span></li>
 </ol>
 </div>
@@ -145,7 +145,7 @@ featured: true
 
 층을 따라 내려가 보면 이래요. 그때의 커넥터는 9월 초에 바뀐 다른 팀 담당의 새 커넥터였어요. 이 글을 쓰며 저장소에 있는 그 커넥터의 코드(9월 중순에 들어온 버전)를 읽어 보니, 이 커넥터는 엔진이 최종 결과로 표시해 보낸 것만 로그에 남기고 콜 엔진 쪽으로 넘겨요. 엔진의 "예"는 최종 결과로 왔고, 커넥터는 그것을 그대로 넘겼어요.
 
-무음에 "예"가 오고 발화 시작 시각이 0으로 고정되는 모양은 그날 모든 통화에서 같았어요. 콜 엔진은 봇이 말하는 중이 아닐 때 온 STT의 최종 결과를 새 고객 턴으로 받아요. 그래서 [어느 턴의 말인지 아는 자리를 세운 글](/posts/whose-turn-was-it/)에 적은 세대 카운터(고객의 말이 접수될 때마다 1씩 오르는 카운터)가 "예"마다 올랐고, 봇이 만들던 답은 TTS 큐에서 합성되기 전에 낡은 답으로 버려졌어요.
+무음에 "예"가 오고 발화 시작 시각이 0으로 고정되는 모양은 그날 모든 통화에서 같았어요. 콜 엔진은 봇이 말하는 중이 아닐 때 온 STT의 최종 결과를 새 고객 턴으로 받아요. 그래서 [어느 턴의 말인지 아는 자리를 세운 글](/posts/whose-turn-was-it/)에 적은 턴 번호(고객의 말이 접수될 때마다 1씩 오르는 카운터)가 "예"마다 올랐고, 봇이 만들던 답은 TTS 큐에서 합성되기 전에 낡은 답으로 버려졌어요.
 
 코딩 에이전트가 쓴 그날의 정리는 이것이 어느 층의 일인지 두 가지로 갈랐어요. 하나는 시간 순서예요. 정리 문서에는 데모 서버에 올라가 있던 우리 콜 엔진의 코드가 9월 초 뒤로 바뀌지 않았고, 그날 우리 쪽 프로세스를 다시 띄운 것도 엔진이 "예"를 돌려주기 시작한 뒤였다고 적혀 있어요. 데모 서버의 우리 쪽은 그대로인데, 엔진이 돌아온 뒤부터 모든 통화가 같은 모양이었다는 것이에요. 다른 하나는 커넥터가 결과 줄마다 남기는 값으로, 교환기에서 마지막 음성 패킷을 받은 뒤 지난 시간이에요. 그날 오후의 한 통화에서, 그 값이 5초를 넘긴 결과 줄에도 "예"가 찍혀 있었어요.
 
@@ -199,7 +199,7 @@ t+5초   최종 결과 "예"
 <div class="lay__row"><div class="lay__k">gRPC 스트림</div><div class="lay__v"><p>그날 오전 엔진 서버에 몇 분 동안 연결이 되지 않는 때가 있었어요.</p><span class="lay__src">그날의 정리 문서</span></div></div>
 <div class="lay__row"><div class="lay__k">엔진 서버의 래퍼</div><div class="lay__v"><p>이 일에서 이 글이 짚는 것은 없어요.</p></div></div>
 <div class="lay__row"><div class="lay__k">엔진과 결과</div><div class="lay__v"><p>그 뒤 돌아온 엔진은 무음에도 "예"를 약 0.18초마다 돌려줬고, 결과의 발화 시작 시각은 늘 0이었어요.</p><span class="lay__src">그날의 정리 문서</span></div></div>
-<div class="lay__row"><div class="lay__k">턴 처리</div><div class="lay__v"><p>콜 엔진은 봇이 말하는 중이 아닐 때 온 STT의 최종 결과를 새 고객 턴으로 받아요. "예"마다 세대 카운터가 올랐어요.</p><span class="lay__src">어느 턴의 말인지 아는 자리를 세운 글 · 그날의 정리 문서</span></div></div>
+<div class="lay__row"><div class="lay__k">턴 처리</div><div class="lay__v"><p>콜 엔진은 봇이 말하는 중이 아닐 때 온 STT의 최종 결과를 새 고객 턴으로 받아요. "예"마다 턴 번호가 올랐어요.</p><span class="lay__src">어느 턴의 말인지 아는 자리를 세운 글 · 그날의 정리 문서</span></div></div>
 <div class="lay__row"><div class="lay__k">모델 · TTS · 대화 기록</div><div class="lay__v"><p>봇이 만들던 답은 TTS 큐에서 합성되기 전에 낡은 답으로 버려졌고, 전화를 건 쪽에는 대기음만 들렸어요.</p><span class="lay__src">어느 턴의 말인지 아는 자리를 세운 글 · 그날의 정리 문서</span></div></div>
 </div>
 </div>
